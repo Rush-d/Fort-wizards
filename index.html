@@ -14,9 +14,9 @@ main{position:relative;height:100svh;max-width:640px;margin:auto;display:flex;fl
 main>*:not(.art){position:relative}
 h1{position:absolute!important;top:calc(env(safe-area-inset-top) + 20px);font-weight:800;font-size:min(19vw,10svh,100px);line-height:.86;text-align:center;color:var(--gold);-webkit-text-stroke:10px var(--night);paint-order:stroke fill;filter:drop-shadow(0 6px 0 rgba(43,29,78,.4));transform:rotate(-3deg)}
 h1 span{display:block;color:var(--cream)}
-.cast{display:flex;gap:6px;width:100%;max-width:380px}
-.cast i{flex:1;aspect-ratio:1;border-radius:50%;border:3px solid var(--cream);background:url(cast.jpg) 0 0/600% 100%}
-.cast i:nth-child(2){background-position:20% 0}.cast i:nth-child(3){background-position:40% 0}.cast i:nth-child(4){background-position:60% 0}.cast i:nth-child(5){background-position:80% 0}.cast i:nth-child(6){background-position:100% 0}
+.cast{display:flex;gap:4px;width:100%;max-width:380px}
+.cast i{flex:1;aspect-ratio:1;border-radius:50%;border:3px solid var(--cream);background:url(cast.jpg) 0 0/800% 100%}
+.cast i:nth-child(2){background-position:14.29% 0}.cast i:nth-child(3){background-position:28.57% 0}.cast i:nth-child(4){background-position:42.86% 0}.cast i:nth-child(5){background-position:57.14% 0}.cast i:nth-child(6){background-position:71.43% 0}.cast i:nth-child(7){background-position:85.71% 0}.cast i:nth-child(8){background-position:100.00% 0}
 p.tag{color:var(--cream);text-align:center;font-size:18px}
 a.play{display:block;width:100%;max-width:380px;text-align:center;text-decoration:none;background:var(--gold);color:var(--ink);font-weight:800;font-size:36px;padding:12px 0 8px;border-radius:50px;box-shadow:0 7px 0 #c98a2c}
 a.play:active{transform:translateY(4px);box-shadow:0 3px 0 #c98a2c}
@@ -32,7 +32,7 @@ dialog button{display:block;width:100%;margin-top:14px;background:var(--gold);co
 </style></head><body>
 <main><div class="art"></div>
 <h1>Fort<span>Wizards</span></h1>
-<div class="cast" aria-label="Play as a girl, boy, cat, fox, bunny or panda"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="cast" aria-label="Play as a girl, boy, cat, fox, bunny, panda, bear or dragon"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <p class="tag">Build a castle. Guard the cake!</p>
 <a class="play" href="play.html">Play</a>
 <nav><button onclick="join.showModal()">With friends</button><button onclick="how.showModal()">How to play</button></nav>

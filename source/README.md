@@ -22,6 +22,7 @@ That writes a new `../play.html`. Before replacing it, copy the old one to `../o
 - `engine.js`, `woods.js`, `tiles.js`, `look.js`, `sky.js`: the world, trees, grass, shadows and sky
 - `life.js`, `timber.js`, `reel.js`, `mounts.js`, `toy.js`: garden, falling trees, fishing, flying animals, toys
 - `save.js`, `net.js`: saved forts and playing together
+- `wardrobe.js`: every head, hairstyle, robe, cape, hat and staff, and their colours. `dressing.js`: the signpost and the dressing room
 - `snd.js`, `lab.js`: sounds and voices
 
 Saved forts use the `fw6:` keys in the browser. Keep those names, or players lose their forts. `S.hv` is the room height version (3 now); older forts are converted when they load.
