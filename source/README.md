@@ -1,13 +1,13 @@
 # Fort Wizards source
 
-This folder makes the game. The finished game is `../play.html`, one file with everything inside.
+This folder makes the game. The finished game is `../index.html`, one file with everything inside.
 
 To build it (needs Node):
 
     npm ci
     npm run build
 
-That writes a new `../play.html`. Before replacing it, copy the old one to `../older/fort-wizards-<version>.html`, and change the version number in the title in `game/index.html`.
+That writes a new `../index.html`. Before replacing it, copy the old one to `../older/fort-wizards-<version>.html`, and change the version number in the title in `game/index.html`.
 
 ## Where things are, in `game/`
 
@@ -27,4 +27,4 @@ That writes a new `../play.html`. Before replacing it, copy the old one to `../o
 
 Saved forts use the `fw6:` keys in the browser. Keep those names, or players lose their forts. `S.hv` is the room height version (3 now); older forts are converted when they load.
 
-The landing page is `../index.html` (edit it by hand). The build does not touch it.
+`../play.html` only sends old links on to the game, keeping the four-letter join code. The build does not touch it.
