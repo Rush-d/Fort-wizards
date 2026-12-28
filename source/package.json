@@ -1,0 +1,16 @@
+{
+  "name": "fort-wizards",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@fontsource/grandstander": "6.0.0",
+    "esbuild": "0.28.2",
+    "peerjs": "1.5.5",
+    "qrcode-generator": "2.0.4",
+    "three": "0.170.0"
+  }
+}
