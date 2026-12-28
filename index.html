@@ -1,50 +1,51 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fort Wizards</title><meta name="description" content="Build a castle together, then defend the cake. A co-op wizard game for phones and computers.">
+<title>Fort Wizards</title><meta name="description" content="Build a castle together, then guard the cake.">
 <meta property="og:title" content="Fort Wizards"><meta property="og:image" content="hero.jpg">
 <script>if(/^#[a-z]{4}$/i.test(location.hash))location.replace('play.html'+location.hash)</script>
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#5b3b28;--cream:#fff8e8;--gold:#ffcb57}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:#8fd0f5;color:var(--ink);font:600 17px/1.45 Grandstander,system-ui,sans-serif}
-header{position:relative;min-height:88svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:20px;padding:calc(env(safe-area-inset-top) + 28px) 16px 32px;background:url(hero.jpg) center/cover;text-align:center}
-h1{font-weight:800;font-size:clamp(58px,15vw,120px);line-height:.88;color:var(--cream);text-shadow:0 5px 0 rgba(130,74,40,.75),0 9px 26px rgba(60,40,60,.45)}
-.play{display:inline-block;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:800;font-size:32px;padding:14px 56px 10px;border-radius:50px;box-shadow:0 6px 0 rgba(110,70,40,.45)}.play:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(110,70,40,.45)}
-header p{background:var(--cream);border-radius:22px;padding:10px 18px;margin-bottom:14px;max-width:30em}
-main{max-width:640px;margin:auto;padding:18px 14px 40px;display:grid;gap:16px}
-section{background:var(--cream);border-radius:28px;padding:20px 18px;box-shadow:0 6px 0 rgba(110,70,40,.25)}
-h2{font-weight:800;font-size:28px;margin-bottom:8px}h3{font-weight:800;margin-top:14px}
-ol,ul{padding-left:22px}li{margin:6px 0}
-table{width:100%;border-collapse:collapse;margin-top:6px}td,th{text-align:left;padding:7px 4px;border-bottom:2px dotted #e8d3a8;vertical-align:top}
-.tip{background:#f5e6c8;border-radius:16px;padding:10px 14px;margin-top:12px}
-.end{text-align:center;padding:8px}
+:root{--ink:#4a2c4f;--cream:#fff8e8;--gold:#ffcb57;--night:#2b1d4e}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{background:var(--night);color:var(--ink);font:600 17px/1.4 Grandstander,system-ui,sans-serif;overflow:hidden}
+main{position:relative;height:100svh;max-width:640px;margin:auto;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:14px;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);overflow:hidden}
+.art{position:absolute;inset:0 0 22% 0;background:url(hero.jpg) 47% 50%/cover}
+.art:after{content:"";position:absolute;inset:50% 0 -1px;background:linear-gradient(transparent,var(--night))}
+main>*:not(.art){position:relative}
+h1{position:absolute!important;top:calc(env(safe-area-inset-top) + 20px);font-weight:800;font-size:min(19vw,10svh,100px);line-height:.86;text-align:center;color:var(--gold);-webkit-text-stroke:10px var(--night);paint-order:stroke fill;filter:drop-shadow(0 6px 0 rgba(43,29,78,.4));transform:rotate(-3deg)}
+h1 span{display:block;color:var(--cream)}
+.cast{display:flex;gap:6px;width:100%;max-width:380px}
+.cast i{flex:1;aspect-ratio:1;border-radius:50%;border:3px solid var(--cream);background:url(cast.jpg) 0 0/600% 100%}
+.cast i:nth-child(2){background-position:20% 0}.cast i:nth-child(3){background-position:40% 0}.cast i:nth-child(4){background-position:60% 0}.cast i:nth-child(5){background-position:80% 0}.cast i:nth-child(6){background-position:100% 0}
+p.tag{color:var(--cream);text-align:center;font-size:18px}
+a.play{display:block;width:100%;max-width:380px;text-align:center;text-decoration:none;background:var(--gold);color:var(--ink);font-weight:800;font-size:36px;padding:12px 0 8px;border-radius:50px;box-shadow:0 7px 0 #c98a2c}
+a.play:active{transform:translateY(4px);box-shadow:0 3px 0 #c98a2c}
+nav{display:flex;gap:10px;width:100%;max-width:380px;margin-top:4px}
+button{font:800 17px Grandstander,system-ui,sans-serif;color:var(--cream);background:#ffffff22;border:0;border-radius:40px;padding:12px;cursor:pointer;flex:1}
+dialog{margin:auto auto 0;width:100%;max-width:440px;border:0;border-radius:30px 30px 0 0;background:var(--cream);color:var(--ink);padding:20px 18px calc(env(safe-area-inset-bottom) + 18px);max-height:85svh}
+dialog::backdrop{background:#1a1030aa}
+h2{font-weight:800;font-size:28px;text-align:center;margin-bottom:12px}
+ul{list-style:none;display:grid;gap:10px}
+li{display:flex;gap:12px;align-items:center;background:#f6e9cc;border-radius:18px;padding:10px 14px}
+li b{font-size:28px;min-width:34px;text-align:center}
+dialog button{display:block;width:100%;margin-top:14px;background:var(--gold);color:var(--ink)}
 </style></head><body>
-<header><h1>Fort<br>Wizards</h1><div><p>Build a castle together by day. Guard the cake at night.</p><a class="play" href="play.html">Play</a></div></header>
-<main>
-<section><h2>How to play</h2><ol>
-<li><b>Build.</b> Tap Build to add rooms, towers, walls, paths and furniture. Pieces join up by themselves.</li>
-<li><b>Get ready.</b> Pick flowers for seeds, plant a garden, fish in the pond, sew outfits in your bag and spend coins in the shop.</li>
-<li><b>Start the night.</b> Ring in the night when you're ready. Monsters come out of the dark forest after your cake.</li>
-<li><b>Pick your wizard.</b> Tap My wizard on the first screen.</li>
-<li><b>Fight.</b> Carry four spells (choose them in the shop by day), cast them and man the magic cannons. Keep the cake safe until morning.</li></ol></section>
-<section><h2>Controls</h2><table>
-<tr><th></th><th>Phone or tablet</th><th>Computer</th></tr>
-<tr><td>Walk</td><td>Slide your left thumb</td><td>WASD</td></tr>
-<tr><td>Look</td><td>Drag the screen</td><td>Mouse</td></tr>
-<tr><td>Jump, fly</td><td>Jump, tap twice to fly</td><td>Space, twice to fly</td></tr>
-<tr><td>Spells</td><td>Flick the big button to swap. Hold to aim, let go</td><td>Keys 1 to 4, hold the mouse</td></tr>
-<tr><td>Use things</td><td>Tap the button that pops up</td><td>E or F</td></tr>
-<tr><td>Build</td><td>Build button</td><td>B</td></tr></table></section>
-<section id="together"><h2>Play together</h2>
-<p>Up to six wizards. One is the <b>captain</b>, and everyone else joins the captain's fort.</p>
-<p class="tip">Connect everyone to the <b>same Wi-Fi</b>. You need internet to find each other.</p>
-<h3>Captain</h3><ol><li>Tap <a href="play.html">Play</a> and go into your fort.</li><li>Open the menu button, then <b>Play together</b>.</li><li>Show the others the four-letter code or the QR square.</li></ol>
-<h3>Everyone else</h3><ol><li>Scan the QR square with your camera, then tap <b>Join</b>.</li><li>Or open the game, tap <b>Join a fort</b> and type the code.</li></ol>
-<h3>If it won't connect</h3><ul><li>Check the four letters.</li><li>Keep the captain's screen on with the game open.</li><li>Check everyone is on the same Wi-Fi. Guest networks often block devices from seeing each other.</li><li>Reload the page and get a new code.</li></ul></section>
-<section><h2>Good to know</h2><ul>
-<li>Your fort saves on your own device. People who join keep a copy too.</li>
-<li>To get a full-screen icon, open the game, then use your browser's <b>Add to Home Screen</b>.</li>
-<li>On iPhone and iPad, the Home Screen icon keeps its own saves, apart from Safari. Pick one and stick with it.</li>
-<li>Phone getting warm? Open the menu and turn on <b>Save battery</b>.</li></ul></section>
-<div class="end"><a class="play" href="play.html">Play</a></div>
-</main></body></html>
+<main><div class="art"></div>
+<h1>Fort<span>Wizards</span></h1>
+<div class="cast" aria-label="Play as a girl, boy, cat, fox, bunny or panda"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="tag">Build a castle. Guard the cake!</p>
+<a class="play" href="play.html">Play</a>
+<nav><button onclick="join.showModal()">With friends</button><button onclick="how.showModal()">How to play</button></nav>
+</main>
+<dialog id="join"><h2>With friends</h2><ul>
+<li><b>📶</b>Everyone on the same Wi-Fi</li>
+<li><b>👑</b>One player: Menu, then Play together</li>
+<li><b>📷</b>Others: scan the square, or Join a fort and type the code</li></ul>
+<form method="dialog"><button>Got it</button></form></dialog>
+<dialog id="how"><h2>How to play</h2><ul>
+<li><b>🏰</b>By day, build, fish and pick four spells</li>
+<li><b>🌙</b>Ring in the night and keep monsters off the cake</li>
+<li><b>👆</b>Left thumb walks, drag to look</li>
+<li><b>✨</b>Flick the big button to swap spells. Hold, aim, let go to cast</li></ul>
+<form method="dialog"><button>Got it</button></form></dialog>
+</body></html>

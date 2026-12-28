@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fort Wizards</title><meta name="description" content="Build a castle together, then defend the cake. A co-op wizard game for phones and computers.">
+<meta property="og:title" content="Fort Wizards"><meta property="og:image" content="../hero.jpg">
+<script>if(/^#[a-z]{4}$/i.test(location.hash))location.replace('../play.html'+location.hash)</script>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5b3b28;--cream:#fff8e8;--gold:#ffcb57}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:#8fd0f5;color:var(--ink);font:600 17px/1.45 Grandstander,system-ui,sans-serif}
+header{position:relative;min-height:88svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:20px;padding:calc(env(safe-area-inset-top) + 28px) 16px 32px;background:url(../hero.jpg) center/cover;text-align:center}
+h1{font-weight:800;font-size:clamp(58px,15vw,120px);line-height:.88;color:var(--cream);text-shadow:0 5px 0 rgba(130,74,40,.75),0 9px 26px rgba(60,40,60,.45)}
+.play{display:inline-block;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:800;font-size:32px;padding:14px 56px 10px;border-radius:50px;box-shadow:0 6px 0 rgba(110,70,40,.45)}.play:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(110,70,40,.45)}
+header p{background:var(--cream);border-radius:22px;padding:10px 18px;margin-bottom:14px;max-width:30em}
+main{max-width:640px;margin:auto;padding:18px 14px 40px;display:grid;gap:16px}
+section{background:var(--cream);border-radius:28px;padding:20px 18px;box-shadow:0 6px 0 rgba(110,70,40,.25)}
+h2{font-weight:800;font-size:28px;margin-bottom:8px}h3{font-weight:800;margin-top:14px}
+ol,ul{padding-left:22px}li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin-top:6px}td,th{text-align:left;padding:7px 4px;border-bottom:2px dotted #e8d3a8;vertical-align:top}
+.tip{background:#f5e6c8;border-radius:16px;padding:10px 14px;margin-top:12px}
+.end{text-align:center;padding:8px}
+</style></head><body>
+<header><h1>Fort<br>Wizards</h1><div><p>Build a castle together by day. Guard the cake at night.</p><a class="play" href="../play.html">Play</a></div></header>
+<main>
+<section><h2>How to play</h2><ol>
+<li><b>Build.</b> Tap Build to add rooms, towers, walls, paths and furniture. Pieces join up by themselves.</li>
+<li><b>Get ready.</b> Pick flowers for seeds, plant a garden, fish in the pond, sew outfits in your bag and spend coins in the shop.</li>
+<li><b>Start the night.</b> Ring in the night when you're ready. Monsters come out of the dark forest after your cake.</li>
+<li><b>Pick your wizard.</b> Tap My wizard on the first screen.</li>
+<li><b>Fight.</b> Carry four spells (choose them in the shop by day), cast them and man the magic cannons. Keep the cake safe until morning.</li></ol></section>
+<section><h2>Controls</h2><table>
+<tr><th></th><th>Phone or tablet</th><th>Computer</th></tr>
+<tr><td>Walk</td><td>Slide your left thumb</td><td>WASD</td></tr>
+<tr><td>Look</td><td>Drag the screen</td><td>Mouse</td></tr>
+<tr><td>Jump, fly</td><td>Jump, tap twice to fly</td><td>Space, twice to fly</td></tr>
+<tr><td>Spells</td><td>Flick the big button to swap. Hold to aim, let go</td><td>Keys 1 to 4, hold the mouse</td></tr>
+<tr><td>Use things</td><td>Tap the button that pops up</td><td>E or F</td></tr>
+<tr><td>Build</td><td>Build button</td><td>B</td></tr></table></section>
+<section id="together"><h2>Play together</h2>
+<p>Up to six wizards. One is the <b>captain</b>, and everyone else joins the captain's fort.</p>
+<p class="tip">Connect everyone to the <b>same Wi-Fi</b>. You need internet to find each other.</p>
+<h3>Captain</h3><ol><li>Tap <a href="../play.html">Play</a> and go into your fort.</li><li>Open the menu button, then <b>Play together</b>.</li><li>Show the others the four-letter code or the QR square.</li></ol>
+<h3>Everyone else</h3><ol><li>Scan the QR square with your camera, then tap <b>Join</b>.</li><li>Or open the game, tap <b>Join a fort</b> and type the code.</li></ol>
+<h3>If it won't connect</h3><ul><li>Check the four letters.</li><li>Keep the captain's screen on with the game open.</li><li>Check everyone is on the same Wi-Fi. Guest networks often block devices from seeing each other.</li><li>Reload the page and get a new code.</li></ul></section>
+<section><h2>Good to know</h2><ul>
+<li>Your fort saves on your own device. People who join keep a copy too.</li>
+<li>To get a full-screen icon, open the game, then use your browser's <b>Add to Home Screen</b>.</li>
+<li>On iPhone and iPad, the Home Screen icon keeps its own saves, apart from Safari. Pick one and stick with it.</li>
+<li>Phone getting warm? Open the menu and turn on <b>Save battery</b>.</li></ul></section>
+<div class="end"><a class="play" href="../play.html">Play</a></div>
+</main></body></html>
