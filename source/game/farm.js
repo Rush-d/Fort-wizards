@@ -7,7 +7,7 @@ import { toy, CROPS, CANDY } from './toy.js';
 const { sin, cos, PI, min, max, abs, hypot, atan2, random, round, floor } = Math, ra = (a, b) => a + random() * (b - a), cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, $ = i => document.getElementById(i), ease = u => 1 - (1 - u) ** 3;
 export const GT = [34, 48, 78, 42, 56, 66], VAL = [3, 4, 8, 3, 5, 6], BEDS = 4, MAXB = 12;
 export const FU = [
-  { n: 'New bed', d: 'Six more places to grow', p: [25, 40, 60, 80, 100, 125, 150, 180], mx: 8, end: 1, i: 'seed', c: '#8a5a34' },
+  { n: 'Farm bed', d: 'Six more places to grow', p: [25, 40, 60, 80, 100, 125, 150, 180], mx: 8, end: 1, i: 'seed', c: '#8a5a34' },
   { n: 'Sprinklers', d: 'Each level waters two more beds by itself', p: [40, 70, 110], mx: 6, i: 'drop', c: '#2aa3e0' },
   { n: 'Rich soil', d: 'Everything grows faster', p: [30, 60, 100], mx: 3, i: 'leaf', c: '#4f9a3c' },
   { n: 'Scarecrow', d: 'Crows come less often and dawdle longer', p: [25, 50, 90], mx: 3, i: 'moon', c: '#5b6378' },
