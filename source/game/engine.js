@@ -1050,9 +1050,9 @@ void main(){ vec4 M; vec3 o = plant(aR.xy, uSpan, uCam, M); { vec4 cp = projecti
       this.ward.scale.setScalar(14.6));
   }
   // the clearing, then open meadow, then a mouth in the trees and a long lane that snakes away through the dark wood
-  px(A) { A += 30; return sn(-72, -98, A) * (Oe((A + 78) * 0.068) * 24 + Oe(A * 0.031 + 1.3) * 5); }
-  half(A) { const k = sn(-94, -116, A); return (44 + 6 * Ba(A * 0.05, this.s * 3) - 20 * sn(14, 40, A)) * (1 - k) + (18.5 + 4.5 * Ba(A * 0.07, this.s + 4)) * k; }
-  trail(z) { return this.px(z) + (Ba(z * 0.055, this.s) - 0.5) * (14 * sn(-26, -44, z) * (1 - sn(-92, -110, z)) + 3 * sn(-92, -110, z)); }
+  px(A) { A += 30; return sn(-86, -112, A) * (Oe((A + 78) * 0.068) * 24 + Oe(A * 0.031 + 1.3) * 5); }
+  half(A) { const k = sn(-108, -130, A); return (44 + 6 * Ba(A * 0.05, this.s * 3) - 20 * sn(14, 40, A)) * (1 - k) + (22 + 3 * Ba(A * 0.07, this.s + 4)) * k; }
+  trail(z) { return this.px(z) + (Ba(z * 0.055, this.s) - 0.5) * (14 * sn(-26, -44, z) * (1 - sn(-106, -124, z)) + 3 * sn(-106, -124, z)); }
   // the clearing is flat; past its edge the forest floor rolls up into low wooded hills on every side
   height(A, e) {
     let i = xQ(Ms(A - this.px(e)) - this.half(e), -196 - e, e - 35);
