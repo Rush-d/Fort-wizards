@@ -5,7 +5,8 @@ import { Peer } from 'peerjs';
 const AB = 'BCDFGHJKLMNPRSTVWXZ', PRE = 'fortwizards8-', now = () => performance.now(), wait = ms => new Promise(r => setTimeout(r, ms));
 export const code = () => Array.from({ length: 4 }, () => AB[Math.random() * AB.length | 0]).join('');
 const opt = () => { const b = new URLSearchParams(location.search).get('broker'); if (!b) return { debug: 0 }; const [host, port] = b.split(':'); return { host, port: +port, path: '/', debug: 0, config: { iceServers: [] } }; };
-const pid = (room, gen) => PRE + room.toLowerCase() + (gen ? '-' + gen : '');
+// Keep the full generation for handover order, but reuse the eight discoverable addresses.
+const pid = (room, gen) => PRE + room.toLowerCase() + (gen % 8 ? '-' + (gen % 8) : '');
 export const blocked = () => /claude/i.test(location.hostname) || /claude/i.test(document.referrer || '') && window.top !== window;
 export class Net {
   constructor() { this.links = new Map(); this.host = true; this.id = 'me'; this.room = ''; this.gen = 0; this.live = false; this.on = () => {}; this.joined = () => {}; this.left = () => {}; this.sw = 0; }
@@ -36,7 +37,13 @@ export class Net {
   async find(room, gens, ms) { const end = now() + ms; for (;;) { try { await this.join(room, gens, Math.max(1500, Math.min(5500, end - now()))); return true; } catch (e) { this.drop(); if (e?.message === 'no-rtc' || now() > end - 1200) return false; await wait(500); } } }
   send(id, m) { const l = this.links.get(id); try { l && l.c.open && l.c.send(m); } catch {} }
   all(m, but) { for (const id of this.links.keys()) if (id !== but) this.send(id, m); }
-  busy() { let b = 0; for (const l of this.links.values()) b = Math.max(b, l.c.dataChannel?.bufferedAmount || 0); return b > 60000; }
+  snapshots(make) {
+    let packet;
+    for (const [id, link] of this.links) {
+      if (!link.c.open || (link.c.dataChannel?.bufferedAmount || 0) > 60000) continue;
+      this.send(id, packet ??= make());
+    }
+  }
   sweep(ms = 12000) { const n = now(), slept = n - this.sw > 1500; this.sw = n; for (const [id, l] of this.links) { if (slept) l.seen = n; if (n - l.seen > ms) { this.links.delete(id); try { l.c.close(); } catch {} this.left(id); } } }
   drop(ms = 0) { this.links.clear(); this.live = false; const p = this.peer; this.peer = null; if (!p) return; const k = () => { try { p.destroy(); } catch {} }; ms ? setTimeout(k, ms) : k(); }
   close() { this.drop(this.links.size ? 300 : 0); this.host = true; this.gen = 0; }
